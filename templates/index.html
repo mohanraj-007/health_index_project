@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tyre Health Index Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Tyre Health Index Predictor</h1>
+  </header>
+  <main>
+    <form id="tyreForm" method="POST">
+      <h2>Enter Tyre Data</h2>
+      <label for="TKPH">TKPH:</label>
+      <input type="number" id="TKPH" name="TKPH" step="any" required>
+
+      <label for="Pressure">Pressure (PSI):</label>
+      <input type="number" id="Pressure" name="Pressure" step="any" required>
+
+      <label for="TreadDepth">Tread Depth (inches):</label>
+      <input type="number" id="TreadDepth" name="TreadDepth" step="any" required>
+
+      <label for="AgeMonths">Age (Months):</label>
+      <input type="number" id="AgeMonths" name="AgeMonths" step="any" required>
+
+      <label for="RoadCondition">Road Condition (0=Normal,1=Hard,2=Easy or -1 for category):</label>
+      <input type="number" id="RoadCondition" name="RoadCondition" step="any" required>
+
+      <label for="InternalTemp">Internal Temperature (°C):</label>
+      <input type="number" id="InternalTemp" name="InternalTemp" step="any" required>
+
+      <label for="NumRepairs">Number of Repairs:</label>
+      <input type="number" id="NumRepairs" name="NumRepairs" step="any" required>
+
+      <button type="submit">Predict Health Index</button>
+    </form>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+    {% if prediction %}
+      <div class="result">
+        <h2>Tyre Health Index:</h2>
+        <p>{{ prediction }}%</p>
+      </div>
+    {% endif %}
+  </main>
+  <footer>
+    <p>&copy; Built by Mohanraj</p>
+  </footer>
+</body>
+</html>
